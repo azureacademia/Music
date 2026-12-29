@@ -12,15 +12,15 @@
     "music",
     "typescript"
   ],
-  "homepage": "https://github.com/bongodevs/lavamusic#readme",
+  "homepage": "https://github.com/azureacademia/Music#readme",
   "bugs": {
-    "url": "https://github.com/bongodevs/lavamusic/issues"
+    "url": "https://github.com/azureacademia/Music/issues"
   },
-  "license": "GPL-3.0",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "bongodevs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bongodevs/lavamusic.git"
+    "url": "git+https://github.com/azureacademia/Music.git"
   },
   "main": "dist/index.js",
   "scripts": {

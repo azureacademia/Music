@@ -6,9 +6,9 @@ Find answers to common questions and solutions to frequent issues below.
 
 ## General
 
-### Is LavaMusic free?
+### What are the usage terms?
 
-Yes! LavaMusic is 100% open-source and free to use. There are no paywalls or hidden fees.
+This repository has a custom license. Public or commercial use requires a paid license; private non-commercial use is allowed under the terms described in `LICENSE`. Review that file before using or redistributing the project.
 
 ### Which audio sources are supported?
 
@@ -20,7 +20,7 @@ We support YouTube, Spotify, SoundCloud, Apple Music, and direct file links (MP3
 
 ### The bot is online but not playing music
 
-* **Check Lavalink**: Ensure your Lavalink server is active (default: `localhost:2333`).
+* **Check Lavalink**: Ensure your Lavalink server is active (default: `localhost:2333` locally, or `lavalink:2333` in Docker Compose).
 * **Verify Credentials**: Double-check the Lavalink password in both `.env` and `application.yml`.
 * **Check Permissions**: Ensure the bot has `Connect` and `Speak` permissions in your voice channel.
 

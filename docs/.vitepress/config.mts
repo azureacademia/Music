@@ -2,7 +2,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // https://vitepress.dev/reference/site-config
 export default withMermaid({
-  base: '/lavamusic/',
+  base: '/Music/',
   title: "LavaMusic",
   description: "A professional music bot documentation site.",
   themeConfig: {
@@ -15,8 +15,8 @@ export default withMermaid({
       {
         text: 'v4.7.0',
         items: [
-          { text: 'Changelog', link: 'https://github.com/bongodevs/lavamusic/releases' },
-          { text: 'Contributing', link: 'https://github.com/bongodevs/lavamusic/blob/main/CONTRIBUTING.md' }
+          { text: 'Changelog', link: 'https://github.com/azureacademia/Music/releases' },
+          { text: 'Contributing', link: 'https://github.com/azureacademia/Music/blob/main/CONTRIBUTING.md' }
         ]
       }
     ],
@@ -27,7 +27,7 @@ export default withMermaid({
         collapsed: false,
         items: [
           { text: 'Introduction', link: '/installation' },
-          { text: 'Quick Setup', link: '/installation#step-by-step-setup' },
+          { text: 'Quick Setup', link: '/installation#1-download-and-install' },
           { text: 'Architecture', link: '/architecture' },
           { text: 'Environment Variables', link: '/configuration' },
           { text: 'FAQ', link: '/faq' },
@@ -60,12 +60,12 @@ export default withMermaid({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/bongodevs/lavamusic' },
+      { icon: 'github', link: 'https://github.com/azureacademia/Music' },
       { icon: 'discord', link: 'https://discord.gg/jgGEbxFbyM' }
     ],
 
     footer: {
-      message: 'Released under the <b>GPL-3.0 License</b>.',
+      message: 'Released under the <a href="https://github.com/azureacademia/Music/blob/main/LICENSE">custom license</a>.',
       copyright: 'Copyright © 2024-present <a href="https://github.com/appujet">appujet</a>'
     },
 
@@ -79,7 +79,7 @@ export default withMermaid({
     },
 
     editLink: {
-      pattern: 'https://github.com/bongodevs/lavamusic/edit/main/docs/:path',
+      pattern: 'https://github.com/azureacademia/Music/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
 

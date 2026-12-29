@@ -19,9 +19,9 @@ const LavalinkNodeSchema = z.object({
 	enablePingOnStatsCheck: z.boolean().optional(),
 });
 
-const envSchema = z.object({
-	TOKEN: z.string(),
-	CLIENT_ID: z.string(),
+export const envSchema = z.object({
+	TOKEN: z.string().min(1, "Set TOKEN in your .env file."),
+	CLIENT_ID: z.string().min(1, "Set CLIENT_ID in your .env file."),
 	DEFAULT_LANGUAGE: z.string().default("EnglishUS"),
 	PREFIX: z.string().default("!"),
 	OWNER_IDS: z.preprocess(

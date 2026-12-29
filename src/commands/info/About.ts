@@ -43,7 +43,7 @@ export default class About extends Command {
 		const supportButton = new ButtonBuilder()
 			.setLabel(ctx.locale(I18N.buttons.support))
 			.setStyle(ButtonStyle.Link)
-			.setURL("https://discord.gg/YQsGbTwPBx");
+			.setURL("https://discord.gg/jgGEbxFbyM");
 		const row = new ActionRowBuilder<ButtonBuilder>().addComponents(inviteButton, supportButton);
 		const embed = this.client
 			.embed()
@@ -59,7 +59,7 @@ export default class About extends Command {
 			.addFields(
 				{
 					name: ctx.locale(I18N.commands.about.fields.repository),
-					value: "[Here](https://github.com/bongodevs/lavamusic)",
+					value: "[Here](https://github.com/azureacademia/Music)",
 					inline: true,
 				},
 				{

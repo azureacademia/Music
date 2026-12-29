@@ -1,125 +1,65 @@
-# 🧭 Installation Guide
+# Installation Guide
 
-Follow this guide to get **LavaMusic** up and running on your server.
+This guide covers a local Bun installation. For the shortest deployment, use
+[Docker Compose](./docker.md).
 
-**⏱️ Estimated time: 5-10 minutes**
+## Requirements
 
----
+- [Bun](https://bun.sh/) 1.3 or newer
+- Java 17 or newer for a local Lavalink server
+- A Discord application and bot token from the [Developer Portal](https://discord.com/developers/applications)
 
-## 🚀 Before You Start (Prerequisites)
-
-Please ensure you have these ready to avoid issues during setup:
-
-* **[Bun](https://bun.sh/)** (Required) - The incredibly fast JS runtime.
-* **[Java 17+](https://adoptium.net/)** - Required to run the Lavalink audio engine.
-* **Discord Bot Token** - Get one from the [Developer Portal](https://discord.com/developers/applications).
-* **Lavalink Server** - We'll help you set this up in the steps below.
-
-::: danger IMPORTANT
-This project **requires Bun**. Standard Node.js might not work for some automation scripts.
-:::
-
----
-
-## 📋 Step-by-Step Walkthrough
-
-### 1️⃣ Download the Code
-
-Open your terminal and clone the repository:
+## 1. Download and install
 
 ```bash
-git clone https://github.com/bongodevs/lavamusic.git
-cd lavamusic
-```
-
-### 2️⃣ Install Dependencies
-
-Use Bun to install all required packages:
-
-```bash
+git clone https://github.com/azureacademia/Music.git
+cd Music
 bun install
-```
-
-### 3️⃣ Configure Environment Variables
-
-Copy the example environment file and edit it:
-
-```bash
 cp .env.example .env
-```
-
-Open `.env` in your editor and fill in:
-
-* `TOKEN`: Your Discord Bot Token.
-* `CLIENT_ID`: Your Discord Bot Client ID.
-* `OWNER_IDS`: Your Discord User ID (for admin commands).
-
-### 4️⃣ Set Up Lavalink (Audio Engine)
-
-Copy the example Lavalink configuration:
-
-```bash
 cp Lavalink/example.application.yml Lavalink/application.yml
 ```
 
-To start Lavalink:
+Edit `.env` and replace the example values for:
+
+- `TOKEN`: the bot token (keep it private).
+- `CLIENT_ID`: the Discord application's Application ID.
+- `OWNER_IDS`: a JSON array of your Discord user ID(s), for example `["123456789012345678"]`.
+- `NODES`: for local Lavalink, change the sample host from `lavalink` to `localhost`; for a hosted node, set its host, port, and password accordingly.
+
+In the Discord Developer Portal, enable **Message Content Intent** under **Bot → Privileged Gateway Intents**. Invite the bot to your server with the `bot` and `applications.commands` scopes and the permissions it needs to read and send messages, embed links, and connect and speak in voice channels. The `setup create` command also needs Manage Channels.
+
+## 2. Start Lavalink
+
+The repository includes a Lavalink configuration, not the Lavalink executable. Download the current server JAR and start it in a separate terminal:
 
 ```bash
+curl -fL https://github.com/lavalink-devs/Lavalink/releases/latest/download/Lavalink.jar \
+  -o Lavalink/Lavalink.jar
 cd Lavalink
-java -jar lavalink.jar
+java -jar Lavalink.jar
 ```
 
-::: tip KEEP IT RUNNING
-Lavalink must be running in the background for the bot to play music.
-:::
+The local bot node uses host `localhost`, port `2333`, and password `youshallnotpass`. Keep those values consistent with `Lavalink/application.yml`. To use Docker for Lavalink instead, follow the [Docker guide](./docker.md) and keep the sample node host as `lavalink`.
 
-### 5️⃣ Prepare the Database
+## 3. Start the bot
 
-This step is **mandatory**. Choose your database type based on your `.env`:
-
-**For SQLite (Recommended for Beginners):**
+From the project root, run:
 
 ```bash
-bun run db:push:sqlite
+bun run dev
 ```
 
-**For PostgreSQL:**
-
-```bash
-bun run db:push
-```
-
-### 6️⃣ Launch the Bot! 🏁
-
-Finally, build the source code and start your bot:
+For a production build:
 
 ```bash
 bun run build
 bun run start
 ```
 
----
+The bot creates or migrates its database automatically on startup. The sample `DATABASE_URL` uses local PGlite storage; no separate database server or manual migration is required.
 
-## 🎈 Invite Your Bot
+## 4. Register commands
 
-Alternatively, replace `YOUR_CLIENT_ID` in the link below:
+In a server where the bot is installed, run `!deploy` (or your configured prefix followed by `deploy`) and choose guild deployment to make commands available immediately. Global commands can take longer to appear.
 
-```text
-https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands
-```
-
----
-
-## 🛠️ After Setup Tasks
-
-### 📢 Sync Slash Commands
-
-In any server channel, type `!deploy` to register your slash commands with Discord.
-
-### 📜 Explore Commands
-
-Check out the **[Commands Guide](/commands)** to learn how to use filters, autoplay, and more.
-
-::: info NEED SUPPORT?
-Join our community on [Discord](https://discord.gg/jgGEbxFbyM) if you run into any trouble!
-:::
+See the [commands guide](./commands.md) and [configuration guide](./configuration.md) for usage and settings.

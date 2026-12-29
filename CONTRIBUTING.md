@@ -4,8 +4,8 @@
 
 - ⌨️ **Crafted in TypeScript** for reliability
 - ⚡ **Powered by Discord.js** and Lavalink-Client
-- 🗃️ **Data with Drizzle ORM**: SQLite by default, PG/MySQL ready
-- 📂 **Open Source** under GPL-3.0
+- 🗃️ **Data with Drizzle ORM**: PGlite by default, with SQLite and PostgreSQL support
+- 📄 **Custom license**: review `LICENSE` before using or redistributing this project.
 
 ## 🏗️ Build and Tweak
 
@@ -21,9 +21,9 @@ Developer mode? Let's code:
    cp .env.example .env
    ```
    - Fill in your credentials.
-3. **Database migration**:
+3. **Database migration** (optional; the app migrates the database when it starts):
     ```bash
-    bun run db:push
+    bun run db:migrate
     ```
 4. **Run in development mode** (Hot-reload):
     ```bash

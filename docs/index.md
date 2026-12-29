@@ -14,7 +14,7 @@ hero:
       link: /installation
     - theme: alt
       text: Read Guide
-      link: /installation#step-by-step-setup
+      link: /installation#1-download-and-install
     - theme: alt
       text: Configuration
       link: /configuration
@@ -25,28 +25,28 @@ features:
     details: Built on Bun for lightning-fast command processing and low latency music playback.
   - icon: 🎵
     title: High-Fidelity Audio
-    details: Support for multiple audio sources (Spotify, YouTube, SoundCloud) with zero lag.
+    details: Play tracks through configured Lavalink sources such as YouTube and SoundCloud.
   - icon: 🌍
     title: Global Support
-    details: Fully localized in over 20+ languages. Music for everyone, everywhere.
+    details: Localized in more than 20 languages.
   - icon: 🛠️
     title: Developer Choice
-    details: Open source, highly customizable, and easy to deploy with Docker or standard setups.
+    details: Customizable and deployable with Docker or a local Bun setup.
   - icon: 🎮
     title: Interactive UI
     details: Clean, responsive interface with easy-to-use buttons and intuitive commands.
-  - icon: 💎
-    title: Completely Free
-    details: No paywalls, no hidden fees. All premium features are available to everyone.
+  - icon: 🗃️
+    title: Persistent Data
+    details: Store guild settings and playlists using PGlite, SQLite, or PostgreSQL.
 ---
 
 ## Setup in 3 Simple Steps
 
-Getting started with LavaMusic is easier than ever. Follow these simple steps to bring music to your server.
+Install the bot and its dependencies, configure a Discord bot and Lavalink node, then start the application:
 
-1. **Clone the Repo**: `git clone https://github.com/bongodevs/lavamusic.git`
-2. **Configure .env**: Fill in your Bot Token and Client ID.
-3. **Run with Bun**: `bun run start` (Make sure you have [Bun](https://bun.sh) installed!)
+1. **Clone and install**: `git clone https://github.com/azureacademia/Music.git && cd Music && bun install`
+2. **Configure**: `cp .env.example .env` and set your Discord credentials and owner ID.
+3. **Run**: Start Lavalink, then follow the [installation guide](/installation) to start and register the bot.
 
 ::: tip NEW TO THIS?
 Check out our [Beginner's Installation Guide](/installation) for a detailed, step-by-step walkthrough.
@@ -68,15 +68,15 @@ Control everything from DJ roles and volume limits to custom server prefixes. Ma
 
 ### Secure & Reliable
 
-Built with modern technologies like TypeScript and Drizzle ORM, ensuring your data is safe and the bot runs smoothly 24/7.
+Built with TypeScript and Drizzle ORM, with persistent database options and migration on startup.
 
 ---
 
 ::: warning NEED HELP?
-Join our community on [Discord](https://discord.gg/jgGEbxFbyMt) for instant support from our friendly developers!
+Join our community on [Discord](https://discord.gg/jgGEbxFbyM) for support.
 :::
 
 <div style="display: flex; justify-content: center; gap: 20px; margin-top: 50px; opacity: 0.8;">
-  <a href="https://github.com/bongodevs/lavamusic">GitHub</a>
+  <a href="https://github.com/azureacademia/Music">GitHub</a>
   <a href="https://discord.gg/jgGEbxFbyM">Support</a>
 </div>

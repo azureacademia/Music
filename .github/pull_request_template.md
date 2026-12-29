@@ -28,7 +28,7 @@ Describe how you tested your changes.
 
 ### Checklist
 - [ ] Code compiles without warnings
-- [ ] Formatted with `pnpm format`
+- [ ] Formatted with `bun run format`
 - [ ] Added/updated documentation
 - [ ] No breaking changes (or documented if there are)
 

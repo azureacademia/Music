@@ -16,7 +16,7 @@ Your bot's behavior is defined by these key variables. Create this file by copyi
 ### 📜 Bot Settings
 
 * **`PREFIX`**: The default character used to trigger commands (e.g., `!` or `/`).
-* **`DEFAULT_LANGUAGE`**: The initial language for the bot (e.g., `en`, `es`, `fr`).
+* **`DEFAULT_LANGUAGE`**: The initial language for the bot (e.g., `en-US`, `es-ES`, `fr`).
 * **`OWNER_IDS`**: A list of Discord User IDs that have administrative access to the bot.
   * Example: `OWNER_IDS=["123456789", "987654321"]`
 
@@ -33,13 +33,14 @@ LavaMusic automatically detects which database you want to use based on the form
 
 | Format | Database Type | Description |
 | :--- | :--- | :--- |
-| *(Empty)* | **PGLite** | Recommended. File-based Postgres (No server needed). |
+| *(Empty)* | **PGLite** | Recommended. File-based Postgres (no server needed). |
 | `postgres://...` | **PostgreSQL** | Ideal for large-scale production bots. |
+| `file:./lavamusic-pgdata` | **PGLite** | Default path used by the example configuration. |
 | `sqlite:./db.sqlite` | **SQLite** | Traditional file-based database. |
 
 ### 🐘 Why PGLite is the Default
 
-We use **PGLite** because it offers the simplicity of a file (like SQLite) but uses the powerful **PostgreSQL** engine. This means you can start small and switch to a full Postgres server later without changing a single line of code.
+The app creates or migrates the selected database automatically when it starts; a separate manual migration step is not required.
 
 ---
 

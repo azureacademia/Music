@@ -15,42 +15,48 @@ Before starting, ensure you have the following installed:
 
 ## Quick Start
 
-### 1. Prepare Configuration
+### 1. Prepare configuration
 
-Copy the template files and fill in your bot token and other credentials in the `.env` file.
+Clone the repository, then create the configuration files:
 
 ```bash
+git clone https://github.com/azureacademia/Music.git
+cd Music
 cp .env.example .env
 cp Lavalink/example.application.yml Lavalink/application.yml
 ```
 
-### 2. Launch with Profiles
+Set `TOKEN`, `CLIENT_ID`, and `OWNER_IDS` in `.env`. For this Docker setup, leave the sample `NODES` host as `lavalink`. Enable **Message Content Intent** in the Discord Developer Portal.
 
-LavaMusic uses **Docker Compose Profiles** so you can choose exactly what you need.
+### 2. Launch with profiles
 
-#### Standard Setup (Recommended)
+#### Standard setup (recommended)
 
-This launches the **Bot**, a local **Lavalink node**, and uses **PGLite** for the database.
+This launches the bot and a local Lavalink node. The bot uses PGlite by default and stores its data in the persistent `lavamusic-pgdata` Docker volume.
 
 ```bash
 docker compose --profile lavalink up -d
 ```
 
-#### Lightweight Setup
+#### External Lavalink
 
-Use this if you are using an **external Lavalink node** (e.g., from a provider).
+If you use a hosted Lavalink node, set its connection details in `NODES` in `.env`, then start only the bot:
 
 ```bash
 docker compose up -d
 ```
 
-#### Full Production Setup
+#### PostgreSQL
 
-Runs the **Bot**, **Lavalink**, and a dedicated **PostgreSQL** database container.
+To use the included PostgreSQL service, change `DATABASE_URL` in `.env` to `postgresql://lavamusic:YOUR_PASSWORD@postgres:5432/lavamusic` and set `POSTGRES_PASSWORD` to the same password. Then start the services:
 
 ```bash
-docker compose --profile all up -d
+docker compose --profile postgres up -d
 ```
+
+To run PostgreSQL and local Lavalink together, use `--profile all`. Change `POSTGRES_PASSWORD` from its local-development default before deploying outside a trusted environment.
+
+Compose builds the bot image from this checkout, so local changes are included when you run `docker compose up`. To use a published image instead, remove `build: .` from the `lavamusic` service. For updates from the registry, run `docker compose pull` followed by `docker compose up --no-build -d --force-recreate`.
 
 ---
 
@@ -62,10 +68,10 @@ To update to the latest version of LavaMusic, use the following commands:
 
 ```bash
 docker compose pull
-docker compose up -d --force-recreate
+docker compose up --no-build -d --force-recreate
 ```
 
-*Note: Make sure to use the same profiles (e.g., `--profile lavalink`) you used during the initial setup.*
+*Note: use the same profile(s), such as `--profile lavalink`, that you used during initial setup.*
 
 ---
 
@@ -73,7 +79,7 @@ docker compose up -d --force-recreate
 
 ### Persistence
 
-The database data is stored in a volume named `lavamusic_data` by default. This ensures your playlists and settings are not lost when the container restarts.
+PGlite data is stored in the named `lavamusic-pgdata` Docker volume. PostgreSQL data is stored in `./lavamusic-postgres`.
 
 ### Environment Variables
 
